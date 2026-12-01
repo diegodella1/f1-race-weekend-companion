@@ -3,7 +3,7 @@
 PWA mobile-first para usar como segunda pantalla durante un fin de semana de Fórmula 1. Convierte timing crudo en contexto accionable: batallas, ritmo de vueltas limpias, neumáticos, ventanas de alcance, proyecciones de salida de boxes, mensajes de dirección de carrera y explicaciones determinísticas. La interfaz Apex Velocity combina un HUD oscuro de alta densidad con un catálogo completo de la temporada 2026.
 
 - **Producción:** [f1.diegodella.ar](https://f1.diegodella.ar/weekend)
-- **Modo público actual:** replay determinístico, sin login ni credenciales
+- **Modo público actual:** calendario vigente + histórico OpenF1 Free, sin login ni credenciales
 - **Estado:** desplegado y operado como servicio productivo
 
 > Proyecto independiente y no afiliado, patrocinado ni aprobado por Formula 1, FIA, equipos o pilotos. Las marcas pertenecen a sus respectivos titulares.
@@ -64,7 +64,7 @@ cp .env.example .env.local
 pnpm dev
 ```
 
-Abrir <http://localhost:3000/weekend>. El proveedor por defecto es replay y no necesita red ni secretos.
+Abrir <http://localhost:3000/weekend>. `.env.example` usa OpenF1 Free: agenda vigente y datos históricos después de cada sesión. Para demo offline, usar `DATA_PROVIDER=replay ENABLE_REPLAY=true pnpm dev`.
 
 ## Rutas de producto
 
@@ -93,8 +93,8 @@ Mapeo completo de cada mockup, dato real y descarte: [docs/design/APEX_VELOCITY.
 
 | Variable | Default | Uso |
 |---|---:|---|
-| `DATA_PROVIDER` | `replay` | `replay` u `openf1` |
-| `ENABLE_REPLAY` | `true` | Habilita el endpoint de control de replay |
+| `DATA_PROVIDER` | `openf1-free` | `replay`, `openf1-free` u `openf1-live` |
+| `ENABLE_REPLAY` | `false` | Habilita endpoints de replay sólo para demo/E2E |
 | `OPENF1_BASE_URL` | `https://api.openf1.org/v1` | API upstream |
 | `OPENF1_USERNAME` | — | Usuario OAuth2 live; sólo servidor |
 | `OPENF1_PASSWORD` | — | Password OAuth2 live; sólo servidor |
@@ -128,10 +128,10 @@ curl -X POST http://localhost:3000/api/v1/replay/control \
 
 ## OpenF1
 
-El histórico público funciona sin autenticación. El acceso en tiempo real requiere una suscripción compatible y OAuth2:
+`openf1-free` consulta agenda pública y sólo solicita timing cuando la sesión ya terminó. El acceso en tiempo real requiere suscripción compatible y OAuth2:
 
 ```dotenv
-DATA_PROVIDER=openf1
+DATA_PROVIDER=openf1-live
 OPENF1_USERNAME=operator@example.com
 OPENF1_PASSWORD=<server-only-secret>
 ```
@@ -150,7 +150,9 @@ Limitaciones verificadas:
 - No hay estado exacto del detection point DRS ni distinción confiable final/provisional.
 - Longitud, zonas DRS y pit loss pueden faltar. El mapa sólo aparece cuando coincide con el manifest aprobado de Formula 1 Media.
 - Resultados históricos pueden publicarse después de la clasificación oficial.
-- Sin credenciales live, producción conserva replay como demo funcional y no simula datos en vivo.
+- Producción free conserva GP y horarios actuales; durante una sesión informa que el histórico aparecerá al finalizar.
+- Si un endpoint opcional como `intervals` responde `404`, conserva vueltas, posiciones y resultados disponibles.
+- Replay nunca se usa como fallback silencioso del modo free.
 
 ## API interna
 

@@ -47,9 +47,11 @@ El deploy no borra releases anteriores. Conserva un target previo y lo restaura 
 systemctl is-active f1-companion.service
 curl --fail http://127.0.0.1:3463/api/v1/health/data
 curl --fail https://f1.diegodella.ar/weekend
-SMOKE_BASE_URL=https://f1.diegodella.ar pnpm smoke:offline
+bash scripts/prod_smoke.sh
 journalctl -u f1-companion.service -n 100 --no-pager
 ```
+
+Producción usa `DATA_PROVIDER=openf1-free`: calendario y sesiones vigentes sin secretos, y timing histórico después de cada sesión. Health debe informar `provider=openf1-free` y `mode=schedule` o `historical`; replay debe devolver una lista vacía.
 
 ## Rollback manual
 
@@ -61,6 +63,6 @@ journalctl -u f1-companion.service -n 100 --no-pager
 
 Para retirar sólo la ruta pública, restaurar el backup de `/etc/cloudflared/config.yml`, validar y reiniciar `cloudflared.service`. No borrar DNS hasta confirmar que el origin previo está sano.
 
-## OpenF1 live
+## OpenF1 free y live
 
-Crear `/home/diego/Documents/f1/.env.production` con permisos restrictivos y sólo variables necesarias. Nunca incluirlo en un release o commit. Reiniciar el servicio después del cambio y validar `/api/v1/health/data` antes de exponer el modo live.
+Free no necesita `.env.production`. Para una futura suscripción, crear ese archivo con permisos `0600`, configurar `DATA_PROVIDER=openf1-live` y credenciales sólo servidor. Nunca incluir secretos en release o Git. Reiniciar servicio y validar `/api/v1/health/data` antes de exponer live.

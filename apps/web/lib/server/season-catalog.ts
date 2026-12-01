@@ -10,6 +10,7 @@ interface CatalogCache {
   catalog: SeasonCatalog;
   expiresAt: number;
   syncPromise: Promise<void> | null;
+  consecutiveFailures: number;
 }
 
 declare global {
@@ -20,7 +21,8 @@ export async function getSeasonCatalog(): Promise<SeasonCatalog> {
   const cache = globalThis.__f1SeasonCatalogCache ??= {
     catalog: await readFallbackCatalog(),
     expiresAt: 0,
-    syncPromise: null
+    syncPromise: null,
+    consecutiveFailures: 0
   };
   if (syncDisabled() || cache.expiresAt > Date.now()) return cache.catalog;
   startBackgroundSync(cache);
@@ -41,17 +43,26 @@ export async function getTeamProfile(id: string): Promise<TeamProfile | null> {
 
 function startBackgroundSync(cache: CatalogCache): void {
   if (cache.syncPromise) return;
-  cache.expiresAt = Date.now() + refreshIntervalMs;
   cache.syncPromise = syncSeasonCatalog(cache.catalog, {
     ...(process.env.OPENF1_BASE_URL ? { baseUrl: process.env.OPENF1_BASE_URL } : {}),
     now: new Date()
   }).then((catalog) => {
     cache.catalog = catalog;
+    cache.consecutiveFailures = 0;
+    cache.expiresAt = Date.now() + refreshIntervalMs;
   }).catch((error: unknown) => {
+    cache.consecutiveFailures += 1;
+    cache.expiresAt = Date.now() + retryDelay(cache.consecutiveFailures);
     console.warn('2026 catalog sync failed; versioned fallback remains active', error instanceof Error ? error.message : 'Unknown catalog error');
   }).finally(() => {
     cache.syncPromise = null;
   });
+}
+
+function retryDelay(consecutiveFailures: number): number {
+  if (consecutiveFailures === 1) return 5 * 60_000;
+  if (consecutiveFailures === 2) return 15 * 60_000;
+  return 60 * 60_000;
 }
 
 async function readFallbackCatalog(): Promise<SeasonCatalog> {

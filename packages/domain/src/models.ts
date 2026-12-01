@@ -14,6 +14,7 @@ export const sessionPhaseSchema = z.enum([
 ]);
 export const tyreCompoundSchema = z.enum(['SOFT', 'MEDIUM', 'HARD', 'INTERMEDIATE', 'WET', 'TEST_UNKNOWN']);
 export const trackStatusCodeSchema = z.enum(['GREEN', 'YELLOW', 'SC', 'VSC', 'RED', 'CHEQUERED', 'UNKNOWN']);
+export const dataModeSchema = z.enum(['schedule', 'historical', 'replay', 'live']);
 
 export const dataMetaSchema = z.object({
   provider: z.string().min(1),
@@ -192,6 +193,7 @@ export const trackSchema = z.object({
 
 export const dataHealthSchema = z.object({
   provider: z.string(),
+  mode: dataModeSchema,
   state: z.enum(['fresh', 'stale', 'offline', 'rate_limited', 'unavailable']),
   lastSuccessAt: z.iso.datetime().nullable(),
   consecutiveFailures: z.number().int().nonnegative(),
@@ -225,6 +227,7 @@ export type SessionKind = z.infer<typeof sessionKindSchema>;
 export type SessionPhase = z.infer<typeof sessionPhaseSchema>;
 export type TyreCompound = z.infer<typeof tyreCompoundSchema>;
 export type TrackStatusCode = z.infer<typeof trackStatusCodeSchema>;
+export type DataMode = z.infer<typeof dataModeSchema>;
 export type DataMeta = z.infer<typeof dataMetaSchema>;
 export type TrackStatus = z.infer<typeof trackStatusSchema>;
 export type Lap = z.infer<typeof lapSchema>;

@@ -1,6 +1,7 @@
 import type { DataHealth, SessionSnapshot } from '@f1/domain';
 
 const healthStates = new Set<DataHealth['state']>(['fresh', 'stale', 'offline', 'rate_limited', 'unavailable']);
+const dataModes = new Set<DataHealth['mode']>(['schedule', 'historical', 'replay', 'live']);
 
 export function parseSessionSnapshotPayload(value: unknown): SessionSnapshot | null {
   if (!isRecord(value)
@@ -28,6 +29,8 @@ export function parseSessionSnapshotPayload(value: unknown): SessionSnapshot | n
 export function parseDataHealthPayload(value: unknown): DataHealth | null {
   if (!isRecord(value)
     || typeof value.provider !== 'string'
+    || typeof value.mode !== 'string'
+    || !dataModes.has(value.mode as DataHealth['mode'])
     || typeof value.state !== 'string'
     || !healthStates.has(value.state as DataHealth['state'])
     || !(value.lastSuccessAt === null || isTimestamp(value.lastSuccessAt))

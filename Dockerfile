@@ -21,8 +21,8 @@ RUN pnpm --filter @f1/web build
 
 FROM node:22-alpine AS runner
 ENV NODE_ENV=production
-ENV DATA_PROVIDER=replay
-ENV ENABLE_REPLAY=true
+ENV DATA_PROVIDER=openf1-free
+ENV ENABLE_REPLAY=false
 WORKDIR /app
 RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs
 COPY --from=builder --chown=nextjs:nodejs /app/apps/web/.next/standalone ./

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { sessionSummarySchema } from './models';
 
 export const circuitLayoutStatusSchema = z.enum(['verified', 'pending', 'unavailable']);
 export const seasonEventStatusSchema = z.enum(['scheduled', 'completed', 'cancelled']);
@@ -52,11 +53,12 @@ export const seasonEventSchema = z.object({
   circuitId: z.string().min(1),
   startsAt: z.iso.datetime(),
   endsAt: z.iso.datetime(),
-  status: seasonEventStatusSchema
+  status: seasonEventStatusSchema,
+  sessions: z.array(sessionSummarySchema)
 });
 
 export const seasonCatalogSchema = z.object({
-  schemaVersion: z.literal(1),
+  schemaVersion: z.literal(2),
   season: z.literal(2026),
   generatedAt: z.iso.datetime(),
   sources: z.array(catalogSourceSchema).min(3),

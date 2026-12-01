@@ -6,3 +6,4 @@ export * from './models';
 export * from './preferences';
 export * from './season';
 export * from './session-machine';
+export * from './weekend';

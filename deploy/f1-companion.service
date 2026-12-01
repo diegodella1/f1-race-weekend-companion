@@ -12,8 +12,8 @@ Environment=NODE_ENV=production
 Environment=NEXT_TELEMETRY_DISABLED=1
 Environment=PORT=3463
 Environment=HOSTNAME=127.0.0.1
-Environment=DATA_PROVIDER=replay
-Environment=ENABLE_REPLAY=true
+Environment=DATA_PROVIDER=openf1-free
+Environment=ENABLE_REPLAY=false
 EnvironmentFile=-/home/diego/Documents/f1/.env.production
 ExecStart=/usr/bin/node apps/web/server.js
 Restart=always

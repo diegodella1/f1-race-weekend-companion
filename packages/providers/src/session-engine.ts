@@ -1,4 +1,4 @@
-import type { Clock, DataHealth, Meeting, SessionPatch, SessionSnapshot } from '@f1/domain';
+import type { Clock, DataHealth, DataMode, Meeting, SessionPatch, SessionSnapshot } from '@f1/domain';
 import {
   buildInsights,
   calculateConfidence,
@@ -32,7 +32,12 @@ export class SessionEngine {
   constructor(
     private readonly provider: TimingProvider,
     private readonly clock: Clock,
-    private readonly cache: CacheStore = new MemoryCacheStore()
+    private readonly cache: CacheStore = new MemoryCacheStore(),
+    private readonly dataMode: DataMode = provider.name === 'replay'
+      ? 'replay'
+      : provider.name === 'openf1-free'
+        ? 'historical'
+        : 'live'
   ) {
     this.breaker = new CircuitBreaker(5, 30_000, () => this.clock.now().getTime());
   }
@@ -66,11 +71,12 @@ export class SessionEngine {
     return driverIds.map((driverId) => snapshot.drivers.find((driver) => driver.driverId === driverId) ?? null);
   }
 
-  getHealth(): DataHealth {
+  getHealth(mode: DataMode = this.dataMode): DataHealth {
     const failures = this.breaker.consecutiveFailures();
     const state = this.rateLimited ? 'rate_limited' : failures > 0 ? 'stale' : this.lastSuccessAt ? 'fresh' : 'unavailable';
     return {
       provider: this.provider.name,
+      mode,
       state,
       lastSuccessAt: this.lastSuccessAt,
       consecutiveFailures: failures,
@@ -103,14 +109,19 @@ export class SessionEngine {
 
   private async fetchSnapshot(sessionId: string): Promise<SessionSnapshot> {
     return this.coalescer.run(`snapshot:${sessionId}`, async () => {
+      const cacheKey = `snapshot:${sessionId}`;
+      if (this.dataMode === 'historical') {
+        const cached = await this.cache.get<SessionSnapshot>(cacheKey);
+        if (cached) return cached;
+      }
       if (!this.breaker.canRequest()) {
-        const stale = await this.cache.get<SessionSnapshot>(`snapshot:${sessionId}`, 30_000);
+        const stale = await this.cache.get<SessionSnapshot>(cacheKey, 30_000);
         if (stale) return this.asStale(stale);
         throw new ProviderError('Provider circuit is open', 'PROVIDER_UNAVAILABLE', true, 503);
       }
       try {
         const snapshot = await this.provider.getSessionSnapshot(sessionId);
-        await this.cache.set(`snapshot:${sessionId}`, snapshot, 5_000);
+        await this.cache.set(cacheKey, snapshot, snapshotCacheTtl(snapshot, this.dataMode, this.clock.now()));
         this.breaker.success();
         this.rateLimited = false;
         this.lastSuccessAt = this.clock.now().toISOString();
@@ -118,7 +129,7 @@ export class SessionEngine {
       } catch (error) {
         this.breaker.failure();
         this.rateLimited = error instanceof ProviderError && error.status === 429;
-        const stale = await this.cache.get<SessionSnapshot>(`snapshot:${sessionId}`, 30_000);
+        const stale = await this.cache.get<SessionSnapshot>(cacheKey, 30_000);
         if (stale) return this.asStale(stale);
         throw error;
       }
@@ -188,4 +199,12 @@ export class SessionEngine {
       }
     };
   }
+}
+
+function snapshotCacheTtl(snapshot: SessionSnapshot, mode: DataMode, now: Date): number {
+  if (mode !== 'historical' || !snapshot.endsAt) return 5_000;
+  const elapsedMs = Math.max(0, now.getTime() - Date.parse(snapshot.endsAt));
+  if (elapsedMs <= 2 * 60 * 60_000) return 5 * 60_000;
+  if (elapsedMs <= 24 * 60 * 60_000) return 60 * 60_000;
+  return 24 * 60 * 60_000;
 }

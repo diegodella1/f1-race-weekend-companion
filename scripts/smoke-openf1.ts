@@ -5,6 +5,7 @@ const sessionKey = process.env.OPENF1_SMOKE_SESSION ?? '9165';
 const adapter = new OpenF1Adapter({
   baseUrl: process.env.OPENF1_BASE_URL ?? 'https://api.openf1.org/v1',
   clock: new FakeClock(new Date()),
+  access: 'historical',
   ...(process.env.OPENF1_USERNAME ? { username: process.env.OPENF1_USERNAME } : {}),
   ...(process.env.OPENF1_PASSWORD ? { password: process.env.OPENF1_PASSWORD } : {}),
   ...(process.env.OPENF1_ACCESS_TOKEN ? { accessToken: process.env.OPENF1_ACCESS_TOKEN } : {})

@@ -84,6 +84,49 @@ describe('OpenF1Adapter', () => {
     expect(sessions).toHaveLength(1);
     expect(fetcher).toHaveBeenCalledTimes(2);
   });
+
+  it('does not request real-time telemetry in historical-only mode', async () => {
+    const fetcher = createFetch();
+    const adapter = new OpenF1Adapter({
+      baseUrl: 'https://api.openf1.test/v1',
+      clock: new FakeClock(new Date('2024-06-30T14:00:00.000Z')),
+      fetcher,
+      access: 'historical',
+      requestIntervalMs: 0
+    });
+
+    await expect(adapter.getSessionSnapshot('session:openf1:9596')).rejects.toMatchObject({
+      code: 'HISTORICAL_PENDING',
+      status: 425
+    });
+    const requestedEndpoints = fetcher.mock.calls.map(([input]) => new URL(String(input)).pathname);
+    expect(requestedEndpoints).toEqual(['/v1/sessions']);
+  });
+
+  it('builds historical snapshots when optional endpoints are missing', async () => {
+    const fetcher = createFetch();
+    fetcher.mockImplementation(async (input: string | URL | Request) => {
+      const url = new URL(String(input));
+      if (url.pathname.endsWith('/intervals')) return new Response(null, { status: 404 });
+      const endpoint = url.pathname.split('/').at(-1) ?? '';
+      return Response.json(payloads[endpoint] ?? []);
+    });
+    const adapter = new OpenF1Adapter({
+      baseUrl: 'https://api.openf1.test/v1',
+      clock: new FakeClock(new Date('2024-07-01T14:00:00.000Z')),
+      fetcher,
+      access: 'historical',
+      requestIntervalMs: 0
+    });
+
+    const snapshot = await adapter.getSessionSnapshot('session:openf1:9596');
+
+    expect(snapshot.drivers).toHaveLength(2);
+    expect(snapshot.drivers.every((driver) => driver.intervalAheadSec === null)).toBe(true);
+    expect(snapshot.meta.provider).toBe('openf1-free');
+    expect(snapshot.phase).toBe('finished_provisional');
+    expect(snapshot.endsAt).toBe('2024-06-30T15:00:00.000Z');
+  });
 });
 
 function createFetch(withAuth = false) {

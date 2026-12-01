@@ -15,6 +15,9 @@ describe('2026 season catalog', () => {
     expect(catalog.events).toHaveLength(25);
     expect(catalog.events.filter((event) => event.status === 'cancelled')).toHaveLength(2);
     expect(catalog.events.filter((event) => event.status !== 'cancelled')).toHaveLength(23);
+    const dutchSessions = catalog.events.find((event) => event.name === 'Dutch Grand Prix')?.sessions;
+    expect(dutchSessions).toHaveLength(5);
+    expect(dutchSessions?.every((session) => session.id.startsWith('session:openf1:'))).toBe(true);
     expect(new Set(catalog.drivers.map((driver) => driver.number)).size).toBe(22);
     expect(new Set(catalog.circuits.map((circuit) => circuit.circuitKey)).size).toBe(25);
     expect(Object.fromEntries(catalog.teams.map((team) => [team.name, team.driverIds.map((id) => catalog.drivers.find((driver) => driver.id === id)?.fullName).sort()]))).toEqual({

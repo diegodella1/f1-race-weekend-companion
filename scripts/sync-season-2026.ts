@@ -21,8 +21,9 @@ type EndpointData = Map<string, RawRecord[]>;
 async function main(): Promise<void> {
   const endpointData = await loadSessionData();
   const meetings = await fetchArray(`meetings?year=${season}`);
+  const seasonSessions = await fetchArray(`sessions?year=${season}`);
   const meetingSessions = await fetchArray(`sessions?meeting_key=${meetingKey}`);
-  const catalog = await buildCatalog(meetings, endpointData.get('drivers') ?? []);
+  const catalog = await buildCatalog(meetings, seasonSessions, endpointData.get('drivers') ?? []);
   const finalSnapshot = await normalizeSnapshot(endpointData, 'final');
   const initialSnapshot = await normalizeSnapshot(endpointData, 'initial');
   const fixture = await buildReplayFixture(catalog, meetings, meetingSessions, initialSnapshot, finalSnapshot);
@@ -114,7 +115,7 @@ function replayCutoff(laps: RawRecord[], results: RawRecord[]): string {
   return new Date(cutoff).toISOString();
 }
 
-async function buildCatalog(meetings: RawRecord[], rawDrivers: RawRecord[]): Promise<SeasonCatalog> {
+async function buildCatalog(meetings: RawRecord[], rawSessions: RawRecord[], rawDrivers: RawRecord[]): Promise<SeasonCatalog> {
   const generatedAt = new Date().toISOString();
   const grandPrixMeetings = meetings.filter((meeting) => !/testing/iu.test(string(meeting.meeting_name) ?? ''));
   const drivers = rawDrivers.map((driver) => {
@@ -168,7 +169,7 @@ async function buildCatalog(meetings: RawRecord[], rawDrivers: RawRecord[]): Pro
     await sleep(100);
   }
   return seasonCatalogSchema.parse({
-    schemaVersion: 1,
+    schemaVersion: 2,
     season,
     generatedAt,
     sources: [
@@ -187,7 +188,11 @@ async function buildCatalog(meetings: RawRecord[], rawDrivers: RawRecord[]): Pro
         circuitId: circuitId(number(meeting.circuit_key)),
         startsAt: iso(meeting.date_start),
         endsAt,
-        status: boolean(meeting.is_cancelled) ? 'cancelled' : timestamp(endsAt) < now ? 'completed' : 'scheduled'
+        status: boolean(meeting.is_cancelled) ? 'cancelled' : timestamp(endsAt) < now ? 'completed' : 'scheduled',
+        sessions: rawSessions
+          .filter((session) => number(session.meeting_key) === number(meeting.meeting_key))
+          .flatMap(normalizeCatalogSessionSummary)
+          .sort((left, right) => String(left.startsAt).localeCompare(String(right.startsAt)))
       };
     }).sort((left, right) => left.startsAt.localeCompare(right.startsAt)),
     circuits,
@@ -229,7 +234,7 @@ async function buildReplayFixture(
       isCancelled: false,
       circuitImageUrl: circuit.layoutImageUrl,
       circuitInfoUrl: string(meeting.circuit_info_url),
-      sessions: sessions.flatMap(normalizeSessionSummary),
+      sessions: sessions.flatMap(normalizeReplaySessionSummary),
       ...(nextEvent ? { nextMeeting: { id: nextEvent.id, name: nextEvent.name, startsAt: nextEvent.startsAt } } : {})
     },
     track: {
@@ -250,19 +255,37 @@ async function buildReplayFixture(
   };
 }
 
-function normalizeSessionSummary(raw: RawRecord): Record<string, unknown>[] {
+function normalizeCatalogSessionSummary(raw: RawRecord): Record<string, unknown>[] {
   const name = requiredString(raw.session_name);
   const kind = /practice/iu.test(name) ? 'practice' : /qualifying/iu.test(name) ? 'qualifying' : /sprint/iu.test(name) ? 'sprint' : /race/iu.test(name) ? 'race' : null;
   if (!kind) return [];
   const key = number(raw.session_key);
+  const startsAt = iso(raw.date_start);
+  const endsAt = iso(raw.date_end);
+  const now = Date.now();
+  const phase = now < timestamp(startsAt) - 30 * 60_000
+    ? 'scheduled'
+    : now < timestamp(startsAt)
+      ? 'pre_live'
+      : now >= timestamp(endsAt)
+        ? 'finished_final'
+        : 'live';
   return [{
-    id: kind === 'race' ? 'session:replay:hungary-race-2026' : `session:replay:hungary-${key}-2026`,
+    id: `session:openf1:${key}`,
     name,
     kind,
-    startsAt: iso(raw.date_start),
-    endsAt: iso(raw.date_end),
-    phase: 'finished_final'
+    startsAt,
+    endsAt,
+    phase
   }];
+}
+
+function normalizeReplaySessionSummary(raw: RawRecord): Record<string, unknown>[] {
+  return normalizeCatalogSessionSummary(raw).map((session) => ({
+    ...session,
+    id: session.kind === 'race' ? 'session:replay:hungary-race-2026' : `session:replay:hungary-${number(raw.session_key)}-2026`,
+    phase: 'finished_final'
+  }));
 }
 
 function buildReplayEvents(finalSnapshot: SessionSnapshot): Record<string, unknown>[] {

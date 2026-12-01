@@ -38,6 +38,6 @@ describe('BFF integration', () => {
       headers: { cookie: `f1c_replay_run=${crypto.randomUUID()}` }
     }));
     expect(response.status).toBe(200);
-    await expect(response.json()).resolves.toMatchObject({ provider: 'replay', state: 'fresh' });
+    await expect(response.json()).resolves.toMatchObject({ provider: 'replay', mode: 'replay', state: 'fresh' });
   });
 });

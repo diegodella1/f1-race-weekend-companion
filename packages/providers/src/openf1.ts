@@ -28,6 +28,7 @@ type RawRecord = Record<string, unknown>;
 export interface OpenF1AdapterOptions {
   baseUrl: string;
   clock: Clock;
+  access?: 'historical' | 'live';
   fetcher?: Fetcher;
   username?: string;
   password?: string;
@@ -36,7 +37,7 @@ export interface OpenF1AdapterOptions {
 }
 
 export class OpenF1Adapter implements TimingProvider {
-  readonly name = 'openf1';
+  readonly name: 'openf1' | 'openf1-free';
   private readonly baseUrl: string;
   private readonly fetcher: Fetcher;
   private readonly requestIntervalMs: number;
@@ -44,12 +45,14 @@ export class OpenF1Adapter implements TimingProvider {
   private tokenRequest: Promise<string> | null = null;
   private requestQueue: Promise<void> = Promise.resolve();
   private nextRequestAt = 0;
+  private readonly historicalRetryAt = new Map<string, number>();
 
   constructor(private readonly options: OpenF1AdapterOptions) {
     this.baseUrl = options.baseUrl.replace(/\/$/u, '');
     this.fetcher = options.fetcher ?? fetch;
     this.requestIntervalMs = options.requestIntervalMs ?? 400;
     this.token = options.accessToken ? { value: options.accessToken, expiresAt: Number.POSITIVE_INFINITY } : null;
+    this.name = options.access === 'historical' ? 'openf1-free' : 'openf1';
   }
 
   capabilities() {
@@ -98,19 +101,25 @@ export class OpenF1Adapter implements TimingProvider {
   async getSessionSnapshot(sessionId: string): Promise<SessionSnapshot> {
     const sessionKey = providerKey(sessionId, 'session');
     const query = { session_key: sessionKey };
-    const [sessions, drivers, positions, intervals, laps, stints, pits, raceControl, results] = await Promise.all([
-      this.fetchArray('sessions', query),
-      this.fetchArray('drivers', query),
-      this.fetchArray('position', query),
-      this.fetchArray('intervals', query),
-      this.fetchArray('laps', query),
-      this.fetchArray('stints', query),
-      this.fetchArray('pit', query),
-      this.fetchArray('race_control', query),
-      this.fetchArray('session_result', query)
-    ]);
+    this.assertHistoricalRetryReady(sessionId);
+    const sessions = await this.fetchArray('sessions', query);
     const session = sessions[0];
     if (!session) throw new ProviderError(`OpenF1 session not found: ${sessionKey}`, 'SESSION_NOT_FOUND', false, 404);
+    this.assertHistoricalSessionEnded(session);
+    const [drivers, positions, intervals, laps, stints, pits, raceControl, results] = await Promise.all([
+      this.fetchArray('drivers', query),
+      this.fetchOptionalArray('position', query),
+      this.fetchOptionalArray('intervals', query),
+      this.fetchArray('laps', query),
+      this.fetchOptionalArray('stints', query),
+      this.fetchOptionalArray('pit', query),
+      this.fetchOptionalArray('race_control', query),
+      this.fetchOptionalArray('session_result', query)
+    ]);
+    if (this.options.access === 'historical' && !historicalPayloadReady(drivers, positions, laps, results)) {
+      this.deferHistoricalRetry(sessionId, session);
+      throw historicalPendingError();
+    }
     return normalizeSnapshot({
       sessionId,
       session,
@@ -122,7 +131,8 @@ export class OpenF1Adapter implements TimingProvider {
       pits,
       raceControl,
       results,
-      now: this.options.clock.now()
+      now: this.options.clock.now(),
+      providerName: this.name
     });
   }
 
@@ -144,6 +154,40 @@ export class OpenF1Adapter implements TimingProvider {
     } catch {
       throw new ProviderError(`OpenF1 returned malformed ${endpoint} data`, 'INVALID_PROVIDER_RESPONSE', false, 502);
     }
+  }
+
+  private async fetchOptionalArray(endpoint: string, query: Record<string, string>): Promise<RawRecord[]> {
+    try {
+      return await this.fetchArray(endpoint, query);
+    } catch (error) {
+      if (error instanceof ProviderError && error.status === 404) return [];
+      throw error;
+    }
+  }
+
+  private assertHistoricalRetryReady(sessionId: string): void {
+    if (this.options.access !== 'historical') return;
+    if ((this.historicalRetryAt.get(sessionId) ?? 0) > this.options.clock.now().getTime()) {
+      throw historicalPendingError();
+    }
+  }
+
+  private assertHistoricalSessionEnded(session: RawRecord): void {
+    if (this.options.access !== 'historical') return;
+    const endsAt = iso(session.date_end);
+    if (!endsAt || this.options.clock.now().getTime() < Date.parse(endsAt)) throw historicalPendingError();
+  }
+
+  private deferHistoricalRetry(sessionId: string, session: RawRecord): void {
+    const nowMs = this.options.clock.now().getTime();
+    const endsAtMs = Date.parse(iso(session.date_end) ?? this.options.clock.now().toISOString());
+    const elapsedMs = Math.max(0, nowMs - endsAtMs);
+    const retryMs = elapsedMs <= 2 * 60 * 60_000
+      ? 5 * 60_000
+      : elapsedMs <= 24 * 60 * 60_000
+        ? 60 * 60_000
+        : 24 * 60 * 60_000;
+    this.historicalRetryAt.set(sessionId, nowMs + retryMs);
   }
 
   private async request(url: string): Promise<Response> {
@@ -297,6 +341,7 @@ interface SnapshotInput {
   raceControl: RawRecord[];
   results: RawRecord[];
   now: Date;
+  providerName: string;
 }
 
 function normalizeSnapshot(input: SnapshotInput): SessionSnapshot {
@@ -329,7 +374,10 @@ function normalizeSnapshot(input: SnapshotInput): SessionSnapshot {
     ...input.positions, ...input.intervals, ...input.laps, ...input.raceControl
   ]) ?? iso(input.session.date_start) ?? input.now.toISOString();
   const hasResults = input.results.length > 0;
-  let phase: SessionPhase = hasResults ? 'finished_provisional' : phaseFromTime(iso(input.session.date_start), iso(input.session.date_end), input.now);
+  const historicalOnly = input.providerName === 'openf1-free';
+  let phase: SessionPhase = hasResults || historicalOnly
+    ? 'finished_provisional'
+    : phaseFromTime(iso(input.session.date_start), iso(input.session.date_end), input.now);
   if (currentTrackStatus === 'RED' && phase === 'live') phase = 'suspended';
   const historical = ['finished_provisional', 'finished_final'].includes(phase);
   const ageSeconds = historical ? 0 : Math.max(0, (input.now.getTime() - Date.parse(sourceUpdatedAt)) / 1_000);
@@ -341,7 +389,7 @@ function normalizeSnapshot(input: SnapshotInput): SessionSnapshot {
     phase,
     segment: qualifyingSegment(name),
     startedAt: iso(input.session.date_start),
-    endsAt: hasResults ? iso(input.session.date_end) : null,
+    endsAt: hasResults || historicalOnly ? iso(input.session.date_end) : null,
     clockSeconds: null,
     lap: currentLap || null,
     totalLaps: integer(input.session.number_of_laps),
@@ -355,7 +403,7 @@ function normalizeSnapshot(input: SnapshotInput): SessionSnapshot {
     revision,
     requestedDelaySeconds: 0,
     effectiveDelaySeconds: 0,
-    meta: { provider: 'openf1', sourceUpdatedAt, ingestedAt: input.now.toISOString(), stale: ageSeconds > 15, ageSeconds }
+    meta: { provider: input.providerName, sourceUpdatedAt, ingestedAt: input.now.toISOString(), stale: ageSeconds > 15, ageSeconds }
   });
 }
 
@@ -493,6 +541,24 @@ function phaseFromTime(startsAt: string | null, endsAt: string | null, now: Date
   if (nowMs < Date.parse(startsAt)) return 'pre_live';
   if (endsAt && nowMs > Date.parse(endsAt)) return 'finishing';
   return 'live';
+}
+
+function historicalPayloadReady(
+  drivers: RawRecord[],
+  positions: RawRecord[],
+  laps: RawRecord[],
+  results: RawRecord[]
+): boolean {
+  return drivers.length > 0 && (positions.length > 0 || laps.length > 0 || results.length > 0);
+}
+
+function historicalPendingError(): ProviderError {
+  return new ProviderError(
+    'Historical session data is not available yet',
+    'HISTORICAL_PENDING',
+    true,
+    425
+  );
 }
 
 function sessionKind(name: string): SessionKind | null {

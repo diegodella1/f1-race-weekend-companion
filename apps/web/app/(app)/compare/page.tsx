@@ -4,7 +4,7 @@ import { Metric } from '@f1/ui';
 import type { DriverState } from '@f1/domain';
 import { ApexScreen } from '@/components/shared/apex-screen';
 import { LapChart } from '@/components/driver/lap-chart';
-import { getServerRuntime } from '@/lib/server/runtime';
+import { getRuntimeSnapshot, getServerRuntime } from '@/lib/server/runtime';
 import { formatCompound, formatGap, formatLapTime } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
@@ -12,8 +12,12 @@ export const dynamic = 'force-dynamic';
 export default async function ComparePage({ searchParams }: { searchParams: Promise<{ session?: string; a?: string; b?: string }> }) {
   const params = await searchParams;
   const runtime = await getServerRuntime();
-  const sessionId = params.session ?? runtime.meeting.sessions.find((session) => session.kind === 'race')?.id ?? '';
-  const snapshot = await runtime.engine.getSnapshot(sessionId, { delaySeconds: 0, favoriteDriverId: params.a ?? null });
+  const snapshot = await getRuntimeSnapshot(runtime, {
+    ...(params.session ? { sessionId: params.session } : {}),
+    favoriteDriverId: params.a ?? null
+  });
+  if (!snapshot) return <main className="center-state"><h1>Comparison unavailable</h1><p>Historical timing appears after the current session is published.</p></main>;
+  const sessionId = snapshot.id;
   const driverA = snapshot.drivers.find((driver) => driver.driverId === params.a) ?? snapshot.drivers[0];
   const driverB = snapshot.drivers.find((driver) => driver.driverId === params.b && driver.driverId !== driverA?.driverId) ?? snapshot.drivers.find((driver) => driver.driverId !== driverA?.driverId);
   if (!driverA || !driverB) return <main className="center-state"><h1>Comparison unavailable</h1></main>;

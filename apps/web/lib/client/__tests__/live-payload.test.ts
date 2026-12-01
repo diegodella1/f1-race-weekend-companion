@@ -11,6 +11,7 @@ describe('live payload guards', () => {
   it('accepts a complete data-health payload', () => {
     const health = {
       provider: 'replay',
+      mode: 'replay',
       state: 'fresh',
       lastSuccessAt: '2024-06-30T14:00:00.000Z',
       consecutiveFailures: 0,
@@ -21,10 +22,14 @@ describe('live payload guards', () => {
   });
 
   it('rejects malformed data-health payloads', () => {
-    expect(parseDataHealthPayload({ provider: 'replay', state: 'fresh' })).toBeNull();
+    expect(parseDataHealthPayload({ provider: 'replay', mode: 'replay', state: 'fresh' })).toBeNull();
     expect(parseDataHealthPayload({
-      provider: 'replay', state: 'fresh', lastSuccessAt: null,
+      provider: 'replay', mode: 'replay', state: 'fresh', lastSuccessAt: null,
       consecutiveFailures: -1, rateLimited: false, message: null
+    })).toBeNull();
+    expect(parseDataHealthPayload({
+      provider: 'replay', mode: 'unknown', state: 'fresh', lastSuccessAt: null,
+      consecutiveFailures: 0, rateLimited: false, message: null
     })).toBeNull();
   });
 

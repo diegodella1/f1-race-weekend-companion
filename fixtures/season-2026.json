@@ -1,7 +1,7 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "season": 2026,
-  "generatedAt": "2026-08-11T02:04:25.179Z",
+  "generatedAt": "2026-08-22T02:26:12.056Z",
   "sources": [
     {
       "name": "Formula 1 2026 calendar",
@@ -33,7 +33,49 @@
       "circuitId": "track:openf1:10",
       "startsAt": "2026-03-06T01:30:00.000Z",
       "endsAt": "2026-03-08T06:00:00.000Z",
-      "status": "completed"
+      "status": "completed",
+      "sessions": [
+        {
+          "id": "session:openf1:11227",
+          "name": "Practice 1",
+          "kind": "practice",
+          "startsAt": "2026-03-06T01:30:00.000Z",
+          "endsAt": "2026-03-06T02:30:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11228",
+          "name": "Practice 2",
+          "kind": "practice",
+          "startsAt": "2026-03-06T05:00:00.000Z",
+          "endsAt": "2026-03-06T06:00:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11229",
+          "name": "Practice 3",
+          "kind": "practice",
+          "startsAt": "2026-03-07T01:30:00.000Z",
+          "endsAt": "2026-03-07T02:30:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11230",
+          "name": "Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-03-07T05:00:00.000Z",
+          "endsAt": "2026-03-07T06:00:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11234",
+          "name": "Race",
+          "kind": "race",
+          "startsAt": "2026-03-08T04:00:00.000Z",
+          "endsAt": "2026-03-08T06:00:00.000Z",
+          "phase": "finished_final"
+        }
+      ]
     },
     {
       "id": "meeting:openf1:1280",
@@ -43,7 +85,49 @@
       "circuitId": "track:openf1:49",
       "startsAt": "2026-03-13T03:30:00.000Z",
       "endsAt": "2026-03-15T09:00:00.000Z",
-      "status": "completed"
+      "status": "completed",
+      "sessions": [
+        {
+          "id": "session:openf1:11235",
+          "name": "Practice 1",
+          "kind": "practice",
+          "startsAt": "2026-03-13T03:30:00.000Z",
+          "endsAt": "2026-03-13T04:30:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11236",
+          "name": "Sprint Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-03-13T07:30:00.000Z",
+          "endsAt": "2026-03-13T08:14:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11240",
+          "name": "Sprint",
+          "kind": "sprint",
+          "startsAt": "2026-03-14T03:00:00.000Z",
+          "endsAt": "2026-03-14T04:00:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11241",
+          "name": "Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-03-14T07:00:00.000Z",
+          "endsAt": "2026-03-14T08:00:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11245",
+          "name": "Race",
+          "kind": "race",
+          "startsAt": "2026-03-15T07:00:00.000Z",
+          "endsAt": "2026-03-15T09:00:00.000Z",
+          "phase": "finished_final"
+        }
+      ]
     },
     {
       "id": "meeting:openf1:1281",
@@ -53,7 +137,49 @@
       "circuitId": "track:openf1:46",
       "startsAt": "2026-03-27T02:30:00.000Z",
       "endsAt": "2026-03-29T07:00:00.000Z",
-      "status": "completed"
+      "status": "completed",
+      "sessions": [
+        {
+          "id": "session:openf1:11246",
+          "name": "Practice 1",
+          "kind": "practice",
+          "startsAt": "2026-03-27T02:30:00.000Z",
+          "endsAt": "2026-03-27T03:30:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11247",
+          "name": "Practice 2",
+          "kind": "practice",
+          "startsAt": "2026-03-27T06:00:00.000Z",
+          "endsAt": "2026-03-27T07:00:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11248",
+          "name": "Practice 3",
+          "kind": "practice",
+          "startsAt": "2026-03-28T02:30:00.000Z",
+          "endsAt": "2026-03-28T03:30:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11249",
+          "name": "Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-03-28T06:00:00.000Z",
+          "endsAt": "2026-03-28T07:00:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11253",
+          "name": "Race",
+          "kind": "race",
+          "startsAt": "2026-03-29T05:00:00.000Z",
+          "endsAt": "2026-03-29T07:00:00.000Z",
+          "phase": "finished_final"
+        }
+      ]
     },
     {
       "id": "meeting:openf1:1282",
@@ -63,7 +189,49 @@
       "circuitId": "track:openf1:63",
       "startsAt": "2026-04-10T11:30:00.000Z",
       "endsAt": "2026-04-12T17:00:00.000Z",
-      "status": "cancelled"
+      "status": "cancelled",
+      "sessions": [
+        {
+          "id": "session:openf1:11254",
+          "name": "Practice 1",
+          "kind": "practice",
+          "startsAt": "2026-04-10T11:30:00.000Z",
+          "endsAt": "2026-04-10T12:30:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11255",
+          "name": "Practice 2",
+          "kind": "practice",
+          "startsAt": "2026-04-10T15:00:00.000Z",
+          "endsAt": "2026-04-10T16:00:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11256",
+          "name": "Practice 3",
+          "kind": "practice",
+          "startsAt": "2026-04-11T12:30:00.000Z",
+          "endsAt": "2026-04-11T13:30:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11257",
+          "name": "Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-04-11T16:00:00.000Z",
+          "endsAt": "2026-04-11T17:00:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11261",
+          "name": "Race",
+          "kind": "race",
+          "startsAt": "2026-04-12T15:00:00.000Z",
+          "endsAt": "2026-04-12T17:00:00.000Z",
+          "phase": "finished_final"
+        }
+      ]
     },
     {
       "id": "meeting:openf1:1283",
@@ -73,7 +241,49 @@
       "circuitId": "track:openf1:149",
       "startsAt": "2026-04-17T13:30:00.000Z",
       "endsAt": "2026-04-19T19:00:00.000Z",
-      "status": "cancelled"
+      "status": "cancelled",
+      "sessions": [
+        {
+          "id": "session:openf1:11262",
+          "name": "Practice 1",
+          "kind": "practice",
+          "startsAt": "2026-04-17T13:30:00.000Z",
+          "endsAt": "2026-04-17T14:30:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11263",
+          "name": "Practice 2",
+          "kind": "practice",
+          "startsAt": "2026-04-17T17:00:00.000Z",
+          "endsAt": "2026-04-17T18:00:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11264",
+          "name": "Practice 3",
+          "kind": "practice",
+          "startsAt": "2026-04-18T13:30:00.000Z",
+          "endsAt": "2026-04-18T14:30:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11265",
+          "name": "Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-04-18T17:00:00.000Z",
+          "endsAt": "2026-04-18T18:00:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11269",
+          "name": "Race",
+          "kind": "race",
+          "startsAt": "2026-04-19T17:00:00.000Z",
+          "endsAt": "2026-04-19T19:00:00.000Z",
+          "phase": "finished_final"
+        }
+      ]
     },
     {
       "id": "meeting:openf1:1284",
@@ -83,7 +293,49 @@
       "circuitId": "track:openf1:151",
       "startsAt": "2026-05-01T16:00:00.000Z",
       "endsAt": "2026-05-03T19:00:00.000Z",
-      "status": "completed"
+      "status": "completed",
+      "sessions": [
+        {
+          "id": "session:openf1:11270",
+          "name": "Practice 1",
+          "kind": "practice",
+          "startsAt": "2026-05-01T16:00:00.000Z",
+          "endsAt": "2026-05-01T17:30:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11271",
+          "name": "Sprint Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-05-01T20:30:00.000Z",
+          "endsAt": "2026-05-01T21:14:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11275",
+          "name": "Sprint",
+          "kind": "sprint",
+          "startsAt": "2026-05-02T16:00:00.000Z",
+          "endsAt": "2026-05-02T17:00:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11276",
+          "name": "Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-05-02T20:00:00.000Z",
+          "endsAt": "2026-05-02T21:00:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11280",
+          "name": "Race",
+          "kind": "race",
+          "startsAt": "2026-05-03T17:00:00.000Z",
+          "endsAt": "2026-05-03T19:00:00.000Z",
+          "phase": "finished_final"
+        }
+      ]
     },
     {
       "id": "meeting:openf1:1285",
@@ -93,7 +345,49 @@
       "circuitId": "track:openf1:23",
       "startsAt": "2026-05-22T16:30:00.000Z",
       "endsAt": "2026-05-24T22:00:00.000Z",
-      "status": "completed"
+      "status": "completed",
+      "sessions": [
+        {
+          "id": "session:openf1:11281",
+          "name": "Practice 1",
+          "kind": "practice",
+          "startsAt": "2026-05-22T16:30:00.000Z",
+          "endsAt": "2026-05-22T17:30:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11282",
+          "name": "Sprint Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-05-22T20:30:00.000Z",
+          "endsAt": "2026-05-22T21:14:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11286",
+          "name": "Sprint",
+          "kind": "sprint",
+          "startsAt": "2026-05-23T16:00:00.000Z",
+          "endsAt": "2026-05-23T17:00:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11287",
+          "name": "Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-05-23T20:00:00.000Z",
+          "endsAt": "2026-05-23T21:00:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11291",
+          "name": "Race",
+          "kind": "race",
+          "startsAt": "2026-05-24T20:00:00.000Z",
+          "endsAt": "2026-05-24T22:00:00.000Z",
+          "phase": "finished_final"
+        }
+      ]
     },
     {
       "id": "meeting:openf1:1286",
@@ -103,7 +397,49 @@
       "circuitId": "track:openf1:22",
       "startsAt": "2026-06-05T11:30:00.000Z",
       "endsAt": "2026-06-07T15:00:00.000Z",
-      "status": "completed"
+      "status": "completed",
+      "sessions": [
+        {
+          "id": "session:openf1:11292",
+          "name": "Practice 1",
+          "kind": "practice",
+          "startsAt": "2026-06-05T11:30:00.000Z",
+          "endsAt": "2026-06-05T12:30:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11293",
+          "name": "Practice 2",
+          "kind": "practice",
+          "startsAt": "2026-06-05T15:00:00.000Z",
+          "endsAt": "2026-06-05T16:00:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11294",
+          "name": "Practice 3",
+          "kind": "practice",
+          "startsAt": "2026-06-06T10:30:00.000Z",
+          "endsAt": "2026-06-06T11:30:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11295",
+          "name": "Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-06-06T14:00:00.000Z",
+          "endsAt": "2026-06-06T15:00:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11299",
+          "name": "Race",
+          "kind": "race",
+          "startsAt": "2026-06-07T13:00:00.000Z",
+          "endsAt": "2026-06-07T15:00:00.000Z",
+          "phase": "finished_final"
+        }
+      ]
     },
     {
       "id": "meeting:openf1:1287",
@@ -113,7 +449,49 @@
       "circuitId": "track:openf1:15",
       "startsAt": "2026-06-12T11:30:00.000Z",
       "endsAt": "2026-06-14T15:00:00.000Z",
-      "status": "completed"
+      "status": "completed",
+      "sessions": [
+        {
+          "id": "session:openf1:11300",
+          "name": "Practice 1",
+          "kind": "practice",
+          "startsAt": "2026-06-12T11:30:00.000Z",
+          "endsAt": "2026-06-12T12:30:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11301",
+          "name": "Practice 2",
+          "kind": "practice",
+          "startsAt": "2026-06-12T15:00:00.000Z",
+          "endsAt": "2026-06-12T16:00:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11302",
+          "name": "Practice 3",
+          "kind": "practice",
+          "startsAt": "2026-06-13T10:30:00.000Z",
+          "endsAt": "2026-06-13T11:30:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11303",
+          "name": "Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-06-13T14:00:00.000Z",
+          "endsAt": "2026-06-13T15:00:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11307",
+          "name": "Race",
+          "kind": "race",
+          "startsAt": "2026-06-14T13:00:00.000Z",
+          "endsAt": "2026-06-14T15:00:00.000Z",
+          "phase": "finished_final"
+        }
+      ]
     },
     {
       "id": "meeting:openf1:1288",
@@ -123,7 +501,49 @@
       "circuitId": "track:openf1:19",
       "startsAt": "2026-06-26T11:30:00.000Z",
       "endsAt": "2026-06-28T15:00:00.000Z",
-      "status": "completed"
+      "status": "completed",
+      "sessions": [
+        {
+          "id": "session:openf1:11308",
+          "name": "Practice 1",
+          "kind": "practice",
+          "startsAt": "2026-06-26T11:30:00.000Z",
+          "endsAt": "2026-06-26T12:30:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11309",
+          "name": "Practice 2",
+          "kind": "practice",
+          "startsAt": "2026-06-26T15:00:00.000Z",
+          "endsAt": "2026-06-26T16:00:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11310",
+          "name": "Practice 3",
+          "kind": "practice",
+          "startsAt": "2026-06-27T10:30:00.000Z",
+          "endsAt": "2026-06-27T11:30:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11311",
+          "name": "Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-06-27T14:00:00.000Z",
+          "endsAt": "2026-06-27T15:00:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11315",
+          "name": "Race",
+          "kind": "race",
+          "startsAt": "2026-06-28T13:00:00.000Z",
+          "endsAt": "2026-06-28T15:00:00.000Z",
+          "phase": "finished_final"
+        }
+      ]
     },
     {
       "id": "meeting:openf1:1289",
@@ -133,7 +553,49 @@
       "circuitId": "track:openf1:2",
       "startsAt": "2026-07-03T11:30:00.000Z",
       "endsAt": "2026-07-05T16:00:00.000Z",
-      "status": "completed"
+      "status": "completed",
+      "sessions": [
+        {
+          "id": "session:openf1:11316",
+          "name": "Practice 1",
+          "kind": "practice",
+          "startsAt": "2026-07-03T11:30:00.000Z",
+          "endsAt": "2026-07-03T12:30:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11317",
+          "name": "Sprint Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-07-03T15:30:00.000Z",
+          "endsAt": "2026-07-03T16:14:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11321",
+          "name": "Sprint",
+          "kind": "sprint",
+          "startsAt": "2026-07-04T11:00:00.000Z",
+          "endsAt": "2026-07-04T12:00:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11322",
+          "name": "Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-07-04T15:00:00.000Z",
+          "endsAt": "2026-07-04T16:00:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11326",
+          "name": "Race",
+          "kind": "race",
+          "startsAt": "2026-07-05T14:00:00.000Z",
+          "endsAt": "2026-07-05T16:00:00.000Z",
+          "phase": "finished_final"
+        }
+      ]
     },
     {
       "id": "meeting:openf1:1290",
@@ -143,7 +605,49 @@
       "circuitId": "track:openf1:7",
       "startsAt": "2026-07-17T11:30:00.000Z",
       "endsAt": "2026-07-19T15:00:00.000Z",
-      "status": "completed"
+      "status": "completed",
+      "sessions": [
+        {
+          "id": "session:openf1:11327",
+          "name": "Practice 1",
+          "kind": "practice",
+          "startsAt": "2026-07-17T11:30:00.000Z",
+          "endsAt": "2026-07-17T12:30:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11328",
+          "name": "Practice 2",
+          "kind": "practice",
+          "startsAt": "2026-07-17T15:00:00.000Z",
+          "endsAt": "2026-07-17T16:00:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11329",
+          "name": "Practice 3",
+          "kind": "practice",
+          "startsAt": "2026-07-18T10:30:00.000Z",
+          "endsAt": "2026-07-18T11:30:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11330",
+          "name": "Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-07-18T14:00:00.000Z",
+          "endsAt": "2026-07-18T15:00:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11334",
+          "name": "Race",
+          "kind": "race",
+          "startsAt": "2026-07-19T13:00:00.000Z",
+          "endsAt": "2026-07-19T15:00:00.000Z",
+          "phase": "finished_final"
+        }
+      ]
     },
     {
       "id": "meeting:openf1:1291",
@@ -153,7 +657,49 @@
       "circuitId": "track:openf1:4",
       "startsAt": "2026-07-24T11:30:00.000Z",
       "endsAt": "2026-07-26T15:00:00.000Z",
-      "status": "completed"
+      "status": "completed",
+      "sessions": [
+        {
+          "id": "session:openf1:11335",
+          "name": "Practice 1",
+          "kind": "practice",
+          "startsAt": "2026-07-24T11:30:00.000Z",
+          "endsAt": "2026-07-24T12:30:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11336",
+          "name": "Practice 2",
+          "kind": "practice",
+          "startsAt": "2026-07-24T15:00:00.000Z",
+          "endsAt": "2026-07-24T16:00:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11337",
+          "name": "Practice 3",
+          "kind": "practice",
+          "startsAt": "2026-07-25T10:30:00.000Z",
+          "endsAt": "2026-07-25T11:30:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11338",
+          "name": "Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-07-25T14:00:00.000Z",
+          "endsAt": "2026-07-25T15:00:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11342",
+          "name": "Race",
+          "kind": "race",
+          "startsAt": "2026-07-26T13:00:00.000Z",
+          "endsAt": "2026-07-26T15:00:00.000Z",
+          "phase": "finished_final"
+        }
+      ]
     },
     {
       "id": "meeting:openf1:1292",
@@ -163,7 +709,49 @@
       "circuitId": "track:openf1:55",
       "startsAt": "2026-08-21T10:30:00.000Z",
       "endsAt": "2026-08-23T15:00:00.000Z",
-      "status": "scheduled"
+      "status": "scheduled",
+      "sessions": [
+        {
+          "id": "session:openf1:11343",
+          "name": "Practice 1",
+          "kind": "practice",
+          "startsAt": "2026-08-21T10:30:00.000Z",
+          "endsAt": "2026-08-21T11:30:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11344",
+          "name": "Sprint Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-08-21T14:30:00.000Z",
+          "endsAt": "2026-08-21T15:14:00.000Z",
+          "phase": "finished_final"
+        },
+        {
+          "id": "session:openf1:11348",
+          "name": "Sprint",
+          "kind": "sprint",
+          "startsAt": "2026-08-22T10:00:00.000Z",
+          "endsAt": "2026-08-22T11:00:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11349",
+          "name": "Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-08-22T14:00:00.000Z",
+          "endsAt": "2026-08-22T15:00:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11353",
+          "name": "Race",
+          "kind": "race",
+          "startsAt": "2026-08-23T13:00:00.000Z",
+          "endsAt": "2026-08-23T15:00:00.000Z",
+          "phase": "scheduled"
+        }
+      ]
     },
     {
       "id": "meeting:openf1:1293",
@@ -173,7 +761,49 @@
       "circuitId": "track:openf1:39",
       "startsAt": "2026-09-04T10:30:00.000Z",
       "endsAt": "2026-09-06T15:00:00.000Z",
-      "status": "scheduled"
+      "status": "scheduled",
+      "sessions": [
+        {
+          "id": "session:openf1:11354",
+          "name": "Practice 1",
+          "kind": "practice",
+          "startsAt": "2026-09-04T10:30:00.000Z",
+          "endsAt": "2026-09-04T11:30:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11355",
+          "name": "Practice 2",
+          "kind": "practice",
+          "startsAt": "2026-09-04T14:00:00.000Z",
+          "endsAt": "2026-09-04T15:00:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11356",
+          "name": "Practice 3",
+          "kind": "practice",
+          "startsAt": "2026-09-05T10:30:00.000Z",
+          "endsAt": "2026-09-05T11:30:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11357",
+          "name": "Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-09-05T14:00:00.000Z",
+          "endsAt": "2026-09-05T15:00:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11361",
+          "name": "Race",
+          "kind": "race",
+          "startsAt": "2026-09-06T13:00:00.000Z",
+          "endsAt": "2026-09-06T15:00:00.000Z",
+          "phase": "scheduled"
+        }
+      ]
     },
     {
       "id": "meeting:openf1:1294",
@@ -183,7 +813,49 @@
       "circuitId": "track:openf1:153",
       "startsAt": "2026-09-11T11:30:00.000Z",
       "endsAt": "2026-09-13T15:00:00.000Z",
-      "status": "scheduled"
+      "status": "scheduled",
+      "sessions": [
+        {
+          "id": "session:openf1:11362",
+          "name": "Practice 1",
+          "kind": "practice",
+          "startsAt": "2026-09-11T11:30:00.000Z",
+          "endsAt": "2026-09-11T12:30:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11363",
+          "name": "Practice 2",
+          "kind": "practice",
+          "startsAt": "2026-09-11T15:00:00.000Z",
+          "endsAt": "2026-09-11T16:00:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11364",
+          "name": "Practice 3",
+          "kind": "practice",
+          "startsAt": "2026-09-12T10:30:00.000Z",
+          "endsAt": "2026-09-12T11:30:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11365",
+          "name": "Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-09-12T14:00:00.000Z",
+          "endsAt": "2026-09-12T15:00:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11369",
+          "name": "Race",
+          "kind": "race",
+          "startsAt": "2026-09-13T13:00:00.000Z",
+          "endsAt": "2026-09-13T15:00:00.000Z",
+          "phase": "scheduled"
+        }
+      ]
     },
     {
       "id": "meeting:openf1:1295",
@@ -193,7 +865,49 @@
       "circuitId": "track:openf1:144",
       "startsAt": "2026-09-24T08:30:00.000Z",
       "endsAt": "2026-09-26T13:00:00.000Z",
-      "status": "scheduled"
+      "status": "scheduled",
+      "sessions": [
+        {
+          "id": "session:openf1:11370",
+          "name": "Practice 1",
+          "kind": "practice",
+          "startsAt": "2026-09-24T08:30:00.000Z",
+          "endsAt": "2026-09-24T09:30:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11371",
+          "name": "Practice 2",
+          "kind": "practice",
+          "startsAt": "2026-09-24T12:00:00.000Z",
+          "endsAt": "2026-09-24T13:00:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11372",
+          "name": "Practice 3",
+          "kind": "practice",
+          "startsAt": "2026-09-25T08:30:00.000Z",
+          "endsAt": "2026-09-25T09:30:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11373",
+          "name": "Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-09-25T12:00:00.000Z",
+          "endsAt": "2026-09-25T13:00:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11377",
+          "name": "Race",
+          "kind": "race",
+          "startsAt": "2026-09-26T11:00:00.000Z",
+          "endsAt": "2026-09-26T13:00:00.000Z",
+          "phase": "scheduled"
+        }
+      ]
     },
     {
       "id": "meeting:openf1:1308",
@@ -203,7 +917,49 @@
       "circuitId": "track:openf1:12",
       "startsAt": "2026-10-02T04:30:00.000Z",
       "endsAt": "2026-10-04T09:00:00.000Z",
-      "status": "scheduled"
+      "status": "scheduled",
+      "sessions": [
+        {
+          "id": "session:openf1:11727",
+          "name": "Practice 1",
+          "kind": "practice",
+          "startsAt": "2026-10-02T04:30:00.000Z",
+          "endsAt": "2026-10-02T05:30:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11728",
+          "name": "Practice 2",
+          "kind": "practice",
+          "startsAt": "2026-10-02T08:00:00.000Z",
+          "endsAt": "2026-10-02T09:00:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11729",
+          "name": "Practice 3",
+          "kind": "practice",
+          "startsAt": "2026-10-03T04:30:00.000Z",
+          "endsAt": "2026-10-03T05:30:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11730",
+          "name": "Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-10-03T08:00:00.000Z",
+          "endsAt": "2026-10-03T09:00:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11731",
+          "name": "Race",
+          "kind": "race",
+          "startsAt": "2026-10-04T07:00:00.000Z",
+          "endsAt": "2026-10-04T09:00:00.000Z",
+          "phase": "scheduled"
+        }
+      ]
     },
     {
       "id": "meeting:openf1:1296",
@@ -213,7 +969,49 @@
       "circuitId": "track:openf1:61",
       "startsAt": "2026-10-09T08:30:00.000Z",
       "endsAt": "2026-10-11T14:00:00.000Z",
-      "status": "scheduled"
+      "status": "scheduled",
+      "sessions": [
+        {
+          "id": "session:openf1:11378",
+          "name": "Practice 1",
+          "kind": "practice",
+          "startsAt": "2026-10-09T08:30:00.000Z",
+          "endsAt": "2026-10-09T09:30:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11379",
+          "name": "Sprint Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-10-09T12:30:00.000Z",
+          "endsAt": "2026-10-09T13:14:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11383",
+          "name": "Sprint",
+          "kind": "sprint",
+          "startsAt": "2026-10-10T09:00:00.000Z",
+          "endsAt": "2026-10-10T10:00:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11384",
+          "name": "Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-10-10T13:00:00.000Z",
+          "endsAt": "2026-10-10T14:00:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11388",
+          "name": "Race",
+          "kind": "race",
+          "startsAt": "2026-10-11T12:00:00.000Z",
+          "endsAt": "2026-10-11T14:00:00.000Z",
+          "phase": "scheduled"
+        }
+      ]
     },
     {
       "id": "meeting:openf1:1297",
@@ -223,7 +1021,49 @@
       "circuitId": "track:openf1:9",
       "startsAt": "2026-10-23T17:30:00.000Z",
       "endsAt": "2026-10-25T22:00:00.000Z",
-      "status": "scheduled"
+      "status": "scheduled",
+      "sessions": [
+        {
+          "id": "session:openf1:11389",
+          "name": "Practice 1",
+          "kind": "practice",
+          "startsAt": "2026-10-23T17:30:00.000Z",
+          "endsAt": "2026-10-23T18:30:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11390",
+          "name": "Practice 2",
+          "kind": "practice",
+          "startsAt": "2026-10-23T21:00:00.000Z",
+          "endsAt": "2026-10-23T22:00:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11391",
+          "name": "Practice 3",
+          "kind": "practice",
+          "startsAt": "2026-10-24T17:30:00.000Z",
+          "endsAt": "2026-10-24T18:30:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11392",
+          "name": "Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-10-24T21:00:00.000Z",
+          "endsAt": "2026-10-24T22:00:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11396",
+          "name": "Race",
+          "kind": "race",
+          "startsAt": "2026-10-25T20:00:00.000Z",
+          "endsAt": "2026-10-25T22:00:00.000Z",
+          "phase": "scheduled"
+        }
+      ]
     },
     {
       "id": "meeting:openf1:1298",
@@ -233,7 +1073,49 @@
       "circuitId": "track:openf1:65",
       "startsAt": "2026-10-30T18:30:00.000Z",
       "endsAt": "2026-11-01T22:00:00.000Z",
-      "status": "scheduled"
+      "status": "scheduled",
+      "sessions": [
+        {
+          "id": "session:openf1:11397",
+          "name": "Practice 1",
+          "kind": "practice",
+          "startsAt": "2026-10-30T18:30:00.000Z",
+          "endsAt": "2026-10-30T19:30:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11398",
+          "name": "Practice 2",
+          "kind": "practice",
+          "startsAt": "2026-10-30T22:00:00.000Z",
+          "endsAt": "2026-10-30T23:00:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11399",
+          "name": "Practice 3",
+          "kind": "practice",
+          "startsAt": "2026-10-31T17:30:00.000Z",
+          "endsAt": "2026-10-31T18:30:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11400",
+          "name": "Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-10-31T21:00:00.000Z",
+          "endsAt": "2026-10-31T22:00:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11404",
+          "name": "Race",
+          "kind": "race",
+          "startsAt": "2026-11-01T20:00:00.000Z",
+          "endsAt": "2026-11-01T22:00:00.000Z",
+          "phase": "scheduled"
+        }
+      ]
     },
     {
       "id": "meeting:openf1:1299",
@@ -243,7 +1125,49 @@
       "circuitId": "track:openf1:14",
       "startsAt": "2026-11-06T15:30:00.000Z",
       "endsAt": "2026-11-08T19:00:00.000Z",
-      "status": "scheduled"
+      "status": "scheduled",
+      "sessions": [
+        {
+          "id": "session:openf1:11405",
+          "name": "Practice 1",
+          "kind": "practice",
+          "startsAt": "2026-11-06T15:30:00.000Z",
+          "endsAt": "2026-11-06T16:30:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11406",
+          "name": "Practice 2",
+          "kind": "practice",
+          "startsAt": "2026-11-06T19:00:00.000Z",
+          "endsAt": "2026-11-06T20:00:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11407",
+          "name": "Practice 3",
+          "kind": "practice",
+          "startsAt": "2026-11-07T14:30:00.000Z",
+          "endsAt": "2026-11-07T15:30:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11408",
+          "name": "Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-11-07T18:00:00.000Z",
+          "endsAt": "2026-11-07T19:00:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11412",
+          "name": "Race",
+          "kind": "race",
+          "startsAt": "2026-11-08T17:00:00.000Z",
+          "endsAt": "2026-11-08T19:00:00.000Z",
+          "phase": "scheduled"
+        }
+      ]
     },
     {
       "id": "meeting:openf1:1300",
@@ -253,7 +1177,49 @@
       "circuitId": "track:openf1:152",
       "startsAt": "2026-11-20T00:30:00.000Z",
       "endsAt": "2026-11-22T06:00:00.000Z",
-      "status": "scheduled"
+      "status": "scheduled",
+      "sessions": [
+        {
+          "id": "session:openf1:11413",
+          "name": "Practice 1",
+          "kind": "practice",
+          "startsAt": "2026-11-20T00:30:00.000Z",
+          "endsAt": "2026-11-20T01:30:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11414",
+          "name": "Practice 2",
+          "kind": "practice",
+          "startsAt": "2026-11-20T04:00:00.000Z",
+          "endsAt": "2026-11-20T05:00:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11415",
+          "name": "Practice 3",
+          "kind": "practice",
+          "startsAt": "2026-11-21T00:30:00.000Z",
+          "endsAt": "2026-11-21T01:30:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11416",
+          "name": "Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-11-21T04:00:00.000Z",
+          "endsAt": "2026-11-21T05:00:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11420",
+          "name": "Race",
+          "kind": "race",
+          "startsAt": "2026-11-22T04:00:00.000Z",
+          "endsAt": "2026-11-22T06:00:00.000Z",
+          "phase": "scheduled"
+        }
+      ]
     },
     {
       "id": "meeting:openf1:1301",
@@ -263,7 +1229,49 @@
       "circuitId": "track:openf1:150",
       "startsAt": "2026-11-27T13:30:00.000Z",
       "endsAt": "2026-11-29T18:00:00.000Z",
-      "status": "scheduled"
+      "status": "scheduled",
+      "sessions": [
+        {
+          "id": "session:openf1:11421",
+          "name": "Practice 1",
+          "kind": "practice",
+          "startsAt": "2026-11-27T13:30:00.000Z",
+          "endsAt": "2026-11-27T14:30:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11422",
+          "name": "Practice 2",
+          "kind": "practice",
+          "startsAt": "2026-11-27T17:00:00.000Z",
+          "endsAt": "2026-11-27T18:00:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11423",
+          "name": "Practice 3",
+          "kind": "practice",
+          "startsAt": "2026-11-28T14:30:00.000Z",
+          "endsAt": "2026-11-28T15:30:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11424",
+          "name": "Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-11-28T18:00:00.000Z",
+          "endsAt": "2026-11-28T19:00:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11428",
+          "name": "Race",
+          "kind": "race",
+          "startsAt": "2026-11-29T16:00:00.000Z",
+          "endsAt": "2026-11-29T18:00:00.000Z",
+          "phase": "scheduled"
+        }
+      ]
     },
     {
       "id": "meeting:openf1:1302",
@@ -273,7 +1281,49 @@
       "circuitId": "track:openf1:70",
       "startsAt": "2026-12-04T09:30:00.000Z",
       "endsAt": "2026-12-06T15:00:00.000Z",
-      "status": "scheduled"
+      "status": "scheduled",
+      "sessions": [
+        {
+          "id": "session:openf1:11429",
+          "name": "Practice 1",
+          "kind": "practice",
+          "startsAt": "2026-12-04T09:30:00.000Z",
+          "endsAt": "2026-12-04T10:30:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11430",
+          "name": "Practice 2",
+          "kind": "practice",
+          "startsAt": "2026-12-04T13:00:00.000Z",
+          "endsAt": "2026-12-04T14:00:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11431",
+          "name": "Practice 3",
+          "kind": "practice",
+          "startsAt": "2026-12-05T10:30:00.000Z",
+          "endsAt": "2026-12-05T11:30:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11432",
+          "name": "Qualifying",
+          "kind": "qualifying",
+          "startsAt": "2026-12-05T14:00:00.000Z",
+          "endsAt": "2026-12-05T15:00:00.000Z",
+          "phase": "scheduled"
+        },
+        {
+          "id": "session:openf1:11436",
+          "name": "Race",
+          "kind": "race",
+          "startsAt": "2026-12-06T13:00:00.000Z",
+          "endsAt": "2026-12-06T15:00:00.000Z",
+          "phase": "scheduled"
+        }
+      ]
     }
   ],
   "circuits": [
@@ -289,7 +1339,7 @@
       "layoutImageUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Australia%20carbon.png",
       "layoutSourceUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Australia%20carbon.png",
       "layoutStatus": "verified",
-      "layoutVerifiedAt": "2026-08-11T02:04:25.179Z"
+      "layoutVerifiedAt": "2026-08-22T02:26:12.056Z"
     },
     {
       "id": "track:openf1:49",
@@ -303,7 +1353,7 @@
       "layoutImageUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/China%20carbon.png",
       "layoutSourceUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/China%20carbon.png",
       "layoutStatus": "verified",
-      "layoutVerifiedAt": "2026-08-11T02:04:25.179Z"
+      "layoutVerifiedAt": "2026-08-22T02:26:12.056Z"
     },
     {
       "id": "track:openf1:46",
@@ -317,7 +1367,7 @@
       "layoutImageUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Japan%20carbon.png",
       "layoutSourceUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Japan%20carbon.png",
       "layoutStatus": "verified",
-      "layoutVerifiedAt": "2026-08-11T02:04:25.179Z"
+      "layoutVerifiedAt": "2026-08-22T02:26:12.056Z"
     },
     {
       "id": "track:openf1:63",
@@ -331,7 +1381,7 @@
       "layoutImageUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Bahrain%20carbon.png",
       "layoutSourceUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Bahrain%20carbon.png",
       "layoutStatus": "verified",
-      "layoutVerifiedAt": "2026-08-11T02:04:25.179Z"
+      "layoutVerifiedAt": "2026-08-22T02:26:12.056Z"
     },
     {
       "id": "track:openf1:149",
@@ -345,7 +1395,7 @@
       "layoutImageUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Saudi%20Arabia%20carbon.png",
       "layoutSourceUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Saudi%20Arabia%20carbon.png",
       "layoutStatus": "verified",
-      "layoutVerifiedAt": "2026-08-11T02:04:25.179Z"
+      "layoutVerifiedAt": "2026-08-22T02:26:12.056Z"
     },
     {
       "id": "track:openf1:151",
@@ -359,7 +1409,7 @@
       "layoutImageUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Miami%20carbon.png",
       "layoutSourceUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Miami%20carbon.png",
       "layoutStatus": "verified",
-      "layoutVerifiedAt": "2026-08-11T02:04:25.179Z"
+      "layoutVerifiedAt": "2026-08-22T02:26:12.056Z"
     },
     {
       "id": "track:openf1:23",
@@ -373,7 +1423,7 @@
       "layoutImageUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Canada%20carbon.png",
       "layoutSourceUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Canada%20carbon.png",
       "layoutStatus": "verified",
-      "layoutVerifiedAt": "2026-08-11T02:04:25.179Z"
+      "layoutVerifiedAt": "2026-08-22T02:26:12.056Z"
     },
     {
       "id": "track:openf1:22",
@@ -387,7 +1437,7 @@
       "layoutImageUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Monaco%20carbon.png",
       "layoutSourceUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Monaco%20carbon.png",
       "layoutStatus": "verified",
-      "layoutVerifiedAt": "2026-08-11T02:04:25.179Z"
+      "layoutVerifiedAt": "2026-08-22T02:26:12.056Z"
     },
     {
       "id": "track:openf1:15",
@@ -401,7 +1451,7 @@
       "layoutImageUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Spain%20carbon.png",
       "layoutSourceUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Spain%20carbon.png",
       "layoutStatus": "verified",
-      "layoutVerifiedAt": "2026-08-11T02:04:25.179Z"
+      "layoutVerifiedAt": "2026-08-22T02:26:12.056Z"
     },
     {
       "id": "track:openf1:19",
@@ -415,7 +1465,7 @@
       "layoutImageUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Austria%20carbon.png",
       "layoutSourceUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Austria%20carbon.png",
       "layoutStatus": "verified",
-      "layoutVerifiedAt": "2026-08-11T02:04:25.179Z"
+      "layoutVerifiedAt": "2026-08-22T02:26:12.056Z"
     },
     {
       "id": "track:openf1:2",
@@ -429,7 +1479,7 @@
       "layoutImageUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Great%20Britain%20carbon.png",
       "layoutSourceUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Great%20Britain%20carbon.png",
       "layoutStatus": "verified",
-      "layoutVerifiedAt": "2026-08-11T02:04:25.179Z"
+      "layoutVerifiedAt": "2026-08-22T02:26:12.056Z"
     },
     {
       "id": "track:openf1:7",
@@ -443,7 +1493,7 @@
       "layoutImageUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Belgium%20carbon.png",
       "layoutSourceUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Belgium%20carbon.png",
       "layoutStatus": "verified",
-      "layoutVerifiedAt": "2026-08-11T02:04:25.179Z"
+      "layoutVerifiedAt": "2026-08-22T02:26:12.056Z"
     },
     {
       "id": "track:openf1:4",
@@ -457,7 +1507,7 @@
       "layoutImageUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Hungary%20carbon.png",
       "layoutSourceUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Hungary%20carbon.png",
       "layoutStatus": "verified",
-      "layoutVerifiedAt": "2026-08-11T02:04:25.179Z"
+      "layoutVerifiedAt": "2026-08-22T02:26:12.056Z"
     },
     {
       "id": "track:openf1:55",
@@ -471,7 +1521,7 @@
       "layoutImageUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Netherlands%20carbon.png",
       "layoutSourceUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Netherlands%20carbon.png",
       "layoutStatus": "verified",
-      "layoutVerifiedAt": "2026-08-11T02:04:25.179Z"
+      "layoutVerifiedAt": "2026-08-22T02:26:12.056Z"
     },
     {
       "id": "track:openf1:39",
@@ -485,7 +1535,7 @@
       "layoutImageUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Italy%20carbon.png",
       "layoutSourceUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Italy%20carbon.png",
       "layoutStatus": "verified",
-      "layoutVerifiedAt": "2026-08-11T02:04:25.179Z"
+      "layoutVerifiedAt": "2026-08-22T02:26:12.056Z"
     },
     {
       "id": "track:openf1:153",
@@ -513,7 +1563,7 @@
       "layoutImageUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Azerbaijan%20carbon.png",
       "layoutSourceUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Azerbaijan%20carbon.png",
       "layoutStatus": "verified",
-      "layoutVerifiedAt": "2026-08-11T02:04:25.179Z"
+      "layoutVerifiedAt": "2026-08-22T02:26:12.056Z"
     },
     {
       "id": "track:openf1:12",
@@ -541,7 +1591,7 @@
       "layoutImageUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Singapore%20carbon.png",
       "layoutSourceUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Singapore%20carbon.png",
       "layoutStatus": "verified",
-      "layoutVerifiedAt": "2026-08-11T02:04:25.179Z"
+      "layoutVerifiedAt": "2026-08-22T02:26:12.056Z"
     },
     {
       "id": "track:openf1:9",
@@ -555,7 +1605,7 @@
       "layoutImageUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/United%20States%20carbon.png",
       "layoutSourceUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/United%20States%20carbon.png",
       "layoutStatus": "verified",
-      "layoutVerifiedAt": "2026-08-11T02:04:25.179Z"
+      "layoutVerifiedAt": "2026-08-22T02:26:12.056Z"
     },
     {
       "id": "track:openf1:65",
@@ -569,7 +1619,7 @@
       "layoutImageUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Mexico%20carbon.png",
       "layoutSourceUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Mexico%20carbon.png",
       "layoutStatus": "verified",
-      "layoutVerifiedAt": "2026-08-11T02:04:25.179Z"
+      "layoutVerifiedAt": "2026-08-22T02:26:12.056Z"
     },
     {
       "id": "track:openf1:14",
@@ -583,7 +1633,7 @@
       "layoutImageUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Brazil%20carbon.png",
       "layoutSourceUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Brazil%20carbon.png",
       "layoutStatus": "verified",
-      "layoutVerifiedAt": "2026-08-11T02:04:25.179Z"
+      "layoutVerifiedAt": "2026-08-22T02:26:12.056Z"
     },
     {
       "id": "track:openf1:152",
@@ -597,7 +1647,7 @@
       "layoutImageUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Las%20Vegas%20carbon.png",
       "layoutSourceUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Las%20Vegas%20carbon.png",
       "layoutStatus": "verified",
-      "layoutVerifiedAt": "2026-08-11T02:04:25.179Z"
+      "layoutVerifiedAt": "2026-08-22T02:26:12.056Z"
     },
     {
       "id": "track:openf1:150",
@@ -611,7 +1661,7 @@
       "layoutImageUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Qatar%20carbon.png",
       "layoutSourceUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Qatar%20carbon.png",
       "layoutStatus": "verified",
-      "layoutVerifiedAt": "2026-08-11T02:04:25.179Z"
+      "layoutVerifiedAt": "2026-08-22T02:26:12.056Z"
     },
     {
       "id": "track:openf1:70",
@@ -625,7 +1675,7 @@
       "layoutImageUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Abu%20Dhabi%20carbon.png",
       "layoutSourceUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Abu%20Dhabi%20carbon.png",
       "layoutStatus": "verified",
-      "layoutVerifiedAt": "2026-08-11T02:04:25.179Z"
+      "layoutVerifiedAt": "2026-08-22T02:26:12.056Z"
     }
   ],
   "drivers": [

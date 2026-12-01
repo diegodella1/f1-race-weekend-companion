@@ -4,7 +4,7 @@
     "provider": "OpenF1",
     "sessionKey": 11342,
     "sourceUrl": "https://api.openf1.org/v1/sessions?session_key=11342",
-    "generatedAt": "2026-08-11T02:04:25.179Z"
+    "generatedAt": "2026-08-22T02:26:12.056Z"
   },
   "meeting": {
     "id": "meeting:replay:hungary-2026",
@@ -80,7 +80,7 @@
     ],
     "layoutPath": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Hungary%20carbon.png",
     "layoutSourceUrl": "https://media.formula1.com/content/dam/fom-website/2018-redesign-assets/Track%20icons%204x3/Hungary%20carbon.png",
-    "layoutVerifiedAt": "2026-08-11T02:04:25.179Z",
+    "layoutVerifiedAt": "2026-08-22T02:26:12.056Z",
     "layoutStatus": "verified"
   },
   "session": {

@@ -1,7 +1,7 @@
 import { Metric } from '@f1/ui';
 import { ApexScreen } from '@/components/shared/apex-screen';
 import { OfficialCircuitImage } from '@/components/season/official-circuit-image';
-import { getServerRuntime } from '@/lib/server/runtime';
+import { getRuntimeSnapshot, getServerRuntime } from '@/lib/server/runtime';
 import { findSectorLeaders } from '@/lib/strategy-view';
 import { formatLapTime } from '@/lib/format';
 
@@ -10,8 +10,7 @@ export const dynamic = 'force-dynamic';
 export default async function TrackPage() {
   const runtime = await getServerRuntime();
   const { track, meeting } = runtime;
-  const session = meeting.sessions.find((candidate) => candidate.kind === 'race') ?? meeting.sessions[0];
-  const snapshot = session ? await runtime.engine.getSnapshot(session.id, { delaySeconds: 0, favoriteDriverId: null }) : null;
+  const snapshot = await getRuntimeSnapshot(runtime);
   const sectorLeaders = snapshot ? findSectorLeaders(snapshot.drivers) : [];
   return (
     <ApexScreen>
